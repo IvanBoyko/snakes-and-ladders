@@ -1,8 +1,8 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync(__dirname+'/dist/index.html','utf8');
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];new vm.Script(script);
-const ctx=vm.createContext({});vm.runInContext(script.split('const $=')[0]+`\nthis.rules={START_SQUARE,coord,outcome,ladders,snakes,dicePose,diceTransform,diceSpinTarget,normalizeSettings,makePlayers,pieceOffsets,nextTurn,createSoundEngine,SOUND_EVENTS,turnAnnouncement,createVoiceAnnouncer};`,ctx);
-const {START_SQUARE,coord,outcome,ladders,snakes,dicePose,diceTransform,diceSpinTarget,normalizeSettings,makePlayers,pieceOffsets,nextTurn,createSoundEngine,SOUND_EVENTS,turnAnnouncement,createVoiceAnnouncer}=ctx.rules;
+const ctx=vm.createContext({});vm.runInContext(script.split('const $=')[0]+`\nthis.rules={START_SQUARE,coord,outcome,ladders,snakes,dicePose,diceTransform,diceSpinTarget,normalizeSettings,makePlayers,pieceOffsets,nextTurn,createSoundEngine,SOUND_EVENTS,turnAnnouncement,createVoiceAnnouncer,generateBoard,tryBoard,boardSignature,boardCanFinish,segmentDistance,FALLBACK_BOARDS};`,ctx);
+const {START_SQUARE,coord,outcome,ladders,snakes,dicePose,diceTransform,diceSpinTarget,normalizeSettings,makePlayers,pieceOffsets,nextTurn,createSoundEngine,SOUND_EVENTS,turnAnnouncement,createVoiceAnnouncer,generateBoard,tryBoard,boardSignature,boardCanFinish,segmentDistance,FALLBACK_BOARDS}=ctx.rules;
 const plain=x=>JSON.parse(JSON.stringify(x));
 assert.deepEqual(plain(coord(1)),{x:62.5,y:937.5});assert.deepEqual(plain(coord(8)),{x:937.5,y:937.5});assert.deepEqual(plain(coord(9)),{x:937.5,y:812.5});assert.deepEqual(plain(coord(64)),{x:62.5,y:62.5});
 assert.equal(new Set(Array.from({length:64},(_,i)=>JSON.stringify(coord(i+1)))).size,64);
@@ -24,8 +24,8 @@ for(const group of [ladders,snakes]){
 }
 assert.equal(START_SQUARE,1);assert.equal(outcome(START_SQUARE,1).to,2);
 assert.equal(outcome(START_SQUARE,5).to,ladders[6]);
-assert.match(html,/<h1>[^<]*<span class="version">v1\.7<\/span><\/h1>/);
-assert.match(html,/<title>Snakes & Ladders v1\.7<\/title>/);assert.equal(outcome(61,3).type,'win');assert.equal(outcome(63,2).type,'overshoot');
+assert.match(html,/<h1>[^<]*<span class="version">v1\.8<\/span><\/h1>/);
+assert.match(html,/<title>Snakes & Ladders v1\.8<\/title>/);assert.equal(outcome(61,3).type,'win');assert.equal(outcome(63,2).type,'overshoot');
 for(let p=START_SQUARE;p<64;p++)for(let d=1;d<=6;d++){const r=outcome(p,d);assert.ok(r.to>=START_SQUARE&&r.to<=64);assert.ok(r.land>=START_SQUARE&&r.land<=64);}
 // Verify all six cube faces have the correct pips and end poses.
 const expected=[[0,0,0],[-90,0,0],[0,-90,0],[0,90,0],[90,0,0],[0,180,0]];
@@ -85,4 +85,34 @@ clock=3000;announcer.say('0','Маруся, твой ход!','ru-RU',true);asse
 announcer.stop();assert.equal(scheduled.length,0);assert.ok(cancels>0);
 announcer.say('1','Ivan, your turn!','en-GB');assert.equal(spoken.length,3);scheduled[0]();assert.equal(scheduled.length,0);
 createVoiceAnnouncer(null,null,()=>{},()=>{}).say('1','Unavailable','en-GB');
-console.log('PASS: JavaScript syntax, 64 unique board squares, 10 jumps, exact finish and all 378 playable move combinations; all 10 jumps diagonal; six cube faces; player setup, turn order and piece spacing; six audio events, mute and cancellation; turn announcements and speech timeout.');
+// Procedural board regression checks across repeatable random seeds.
+function seeded(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
+function validateBoard(board){
+  const used=new Set(),segments=[];
+  for(const [kind,jumps] of Object.entries(board)){
+    assert.equal(Object.keys(jumps).length,5);
+    const directions=new Set();
+    for(const [a,b] of Object.entries(jumps)){
+      const n=+a,p=coord(n),q=coord(b);
+      assert.ok(kind==='ladders'?n<b:n>b);
+      assert.notEqual(p.x,q.x);assert.notEqual(p.y,q.y);
+      directions.add(Math.sign(q.x-p.x));
+      for(const x of [n,b]){assert.ok(x>1&&x<64&&!used.has(x));used.add(x);}
+      for(const [r,s] of segments)assert.ok(segmentDistance(p,q,r,s)>=75,'connections too close');
+      segments.push([p,q]);
+    }
+    assert.equal(directions.size,2);
+  }
+  assert.ok(boardCanFinish(board));
+}
+let previous='',uniqueBoards=new Set();
+for(let i=1;i<=500;i++){
+  const board=generateBoard(previous,seeded(i));
+  validateBoard(board);const signature=boardSignature(board);assert.notEqual(signature,previous);
+  uniqueBoards.add(signature);previous=signature;
+}
+assert.ok(uniqueBoards.size>=450);
+for(const board of FALLBACK_BOARDS)validateBoard(board);
+const forced=generateBoard(boardSignature(FALLBACK_BOARDS[0]),()=>0);
+validateBoard(forced);assert.notEqual(boardSignature(forced),boardSignature(FALLBACK_BOARDS[0]));
+console.log('PASS: JavaScript syntax, 64 unique board squares, 10 jumps, exact finish and all 378 playable move combinations; all 10 jumps diagonal; six cube faces; player setup, turn order and piece spacing; six audio events, mute and cancellation; turn announcements and speech timeout; 500 generated boards, clearance, reachability and no immediate repeats.');
