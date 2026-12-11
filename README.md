@@ -1,0 +1,12 @@
+# Snakes & Ladders
+
+A dependency-free, mobile-friendly browser board game for two local players or one player against the computer. Classic 100-square board, seven snakes and seven ladders, animated dice and pieces, exact roll to win. No extra turn for six. Blue starts. No network, accounts or tracking required.
+
+## Run locally
+Open `dist/index.html` in a browser or run `python3 -m http.server 8000 --directory dist`.
+
+## Deployment
+Connect this GitHub repository to a Netlify site in the Kathelix team. Set production branch to `main`. No build command; publish directory `dist` is configured in `netlify.toml`. Commits to main trigger automatic deployments.
+
+## Tests
+Run `node test.cjs` to check board coordinates and move rules.
