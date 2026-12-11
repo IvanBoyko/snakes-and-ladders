@@ -1,6 +1,6 @@
-# Snakes & Ladders
+# Snakes & Ladders v1.4
 
-A dependency-free, mobile-friendly browser board game for two local players or one player against the computer. Compact 64-square (8 × 8) board, five diagonally placed snakes and five diagonally placed ladders, a six-faced 3D bouncing and tumbling die (with reduced-motion support) and animated pieces, exact roll to win. No extra turn for six. Blue starts. No network, accounts or tracking required.
+A dependency-free, mobile-friendly browser board game for two local players or one player against the computer. Compact 64-square (8 × 8) board, five diagonally placed snakes and five diagonally placed ladders, a six-faced 3D bouncing and tumbling die (with reduced-motion support) and animated pieces, exact roll to win. No extra turn for six. Both pieces start visibly on square 1. Blue takes the first turn, and the first roll is counted from square 1. No network, accounts or tracking required.
 
 ## Run locally
 Open `dist/index.html` in a browser or run `python3 -m http.server 8000 --directory dist`.
