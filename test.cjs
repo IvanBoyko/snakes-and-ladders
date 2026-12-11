@@ -8,6 +8,20 @@ assert.deepEqual(plain(coord(1)),{x:62.5,y:937.5});assert.deepEqual(plain(coord(
 assert.equal(new Set(Array.from({length:64},(_,i)=>JSON.stringify(coord(i+1)))).size,64);
 for(const [a,b] of Object.entries(ladders)){assert.ok(+a<b);assert.equal(outcome(+a-1,1).to,b);assert.equal(outcome(+a-1,1).type,'ladder');assert.ok(!snakes[b]&&!ladders[b]);}
 for(const [a,b] of Object.entries(snakes)){assert.ok(+a>b);assert.equal(outcome(+a-1,1).to,b);assert.equal(outcome(+a-1,1).type,'snake');assert.ok(!snakes[b]&&!ladders[b]);}
+// Regression: every jump must slope diagonally, with both orientations per type.
+assert.equal(Object.keys(ladders).length,5);assert.equal(Object.keys(snakes).length,5);
+const ends=new Set();
+for(const group of [ladders,snakes]){
+  const directions=new Set();
+  for(const [a,b] of Object.entries(group)){
+    const p=coord(+a),q=coord(b);
+    assert.notEqual(p.x,q.x,'Vertical jump: '+a+' → '+b);
+    assert.notEqual(p.y,q.y,'Horizontal jump: '+a+' → '+b);
+    directions.add(Math.sign(q.x-p.x));
+    for(const n of [+a,b]){assert.ok(n>1&&n<64&&!ends.has(n),'Invalid or duplicate endpoint: '+n);ends.add(n);}
+  }
+  assert.equal(directions.size,2,'Need jumps sloping both ways');
+}
 assert.equal(outcome(0,1).to,1);assert.equal(outcome(61,3).type,'win');assert.equal(outcome(63,2).type,'overshoot');
 for(let p=0;p<64;p++)for(let d=1;d<=6;d++){const r=outcome(p,d);assert.ok(r.to>=0&&r.to<=64);assert.ok(r.land>=0&&r.land<=64);}
-console.log('PASS: JavaScript syntax, 64 unique board squares, 10 jumps, exact finish and all 384 move combinations.');
+console.log('PASS: JavaScript syntax, 64 unique board squares, 10 jumps, exact finish and all 384 move combinations; all 10 jumps diagonal.');
