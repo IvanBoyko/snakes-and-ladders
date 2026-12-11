@@ -1,8 +1,8 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync(__dirname+'/dist/index.html','utf8');
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];new vm.Script(script);
-const ctx=vm.createContext({});vm.runInContext(script.split('const $=')[0]+`\nthis.rules={START_SQUARE,coord,outcome,ladders,snakes,dicePose,diceTransform,diceSpinTarget,normalizeSettings,makePlayers,pieceOffsets,nextTurn};`,ctx);
-const {START_SQUARE,coord,outcome,ladders,snakes,dicePose,diceTransform,diceSpinTarget,normalizeSettings,makePlayers,pieceOffsets,nextTurn}=ctx.rules;
+const ctx=vm.createContext({});vm.runInContext(script.split('const $=')[0]+`\nthis.rules={START_SQUARE,coord,outcome,ladders,snakes,dicePose,diceTransform,diceSpinTarget,normalizeSettings,makePlayers,pieceOffsets,nextTurn,createSoundEngine,SOUND_EVENTS};`,ctx);
+const {START_SQUARE,coord,outcome,ladders,snakes,dicePose,diceTransform,diceSpinTarget,normalizeSettings,makePlayers,pieceOffsets,nextTurn,createSoundEngine,SOUND_EVENTS}=ctx.rules;
 const plain=x=>JSON.parse(JSON.stringify(x));
 assert.deepEqual(plain(coord(1)),{x:62.5,y:937.5});assert.deepEqual(plain(coord(8)),{x:937.5,y:937.5});assert.deepEqual(plain(coord(9)),{x:937.5,y:812.5});assert.deepEqual(plain(coord(64)),{x:62.5,y:62.5});
 assert.equal(new Set(Array.from({length:64},(_,i)=>JSON.stringify(coord(i+1)))).size,64);
@@ -24,8 +24,8 @@ for(const group of [ladders,snakes]){
 }
 assert.equal(START_SQUARE,1);assert.equal(outcome(START_SQUARE,1).to,2);
 assert.equal(outcome(START_SQUARE,5).to,ladders[6]);
-assert.match(html,/<h1>[^<]*<span class="version">v1\.5<\/span><\/h1>/);
-assert.match(html,/<title>Snakes & Ladders v1\.5<\/title>/);assert.equal(outcome(61,3).type,'win');assert.equal(outcome(63,2).type,'overshoot');
+assert.match(html,/<h1>[^<]*<span class="version">v1\.6<\/span><\/h1>/);
+assert.match(html,/<title>Snakes & Ladders v1\.6<\/title>/);assert.equal(outcome(61,3).type,'win');assert.equal(outcome(63,2).type,'overshoot');
 for(let p=START_SQUARE;p<64;p++)for(let d=1;d<=6;d++){const r=outcome(p,d);assert.ok(r.to>=START_SQUARE&&r.to<=64);assert.ok(r.land>=START_SQUARE&&r.land<=64);}
 // Verify all six cube faces have the correct pips and end poses.
 const expected=[[0,0,0],[-90,0,0],[0,-90,0],[0,90,0],[90,0,0],[0,180,0]];
@@ -54,4 +54,16 @@ for(let count=1;count<=4;count++){
   assert.equal(new Set(offsets.map(JSON.stringify)).size,count);
   for(const [x,y] of offsets)assert.ok(Math.abs(x)+(count>=3?23.5:29)<=62.5&&Math.abs(y)+(count>=3?23.5:29)<=62.5);
 }
-console.log('PASS: JavaScript syntax, 64 unique board squares, 10 jumps, exact finish and all 378 playable move combinations; all 10 jumps diagonal; six cube faces; player setup, turn order and piece spacing.');
+// Test audio scheduling without requiring speakers or a browser.
+const sources=[];const param=()=>({value:0,setValueAtTime(){},exponentialRampToValueAtTime(){}});
+const node=()=>({gain:param(),frequency:param(),Q:param(),connect(){},disconnect(){}});
+const source=()=>{const n={...node(),starts:[],stops:[],start(t){this.starts.push(t);},stop(t){this.stops.push(t);}};sources.push(n);return n;};
+const audio={state:'running',currentTime:0,sampleRate:48000,destination:{},createGain:node,createOscillator:source,createBufferSource:source,createBiquadFilter:node,createBuffer:(c,n)=>({getChannelData:()=>new Float32Array(n)})};
+let created=0;const sound=createSoundEngine(()=>{created++;return audio;});
+sound.play('roll');assert.equal(created,0);sound.unlock();assert.equal(created,1);
+for(const event of SOUND_EVENTS){const before=sources.length;sound.play(event);assert.ok(sources.length>before,event+' must schedule sound');}
+sound.setEnabled(false);const before=sources.length;sound.play('win');assert.equal(sources.length,before);assert.ok(sources.every(s=>s.stops.length>=2));
+sound.setEnabled(true);sound.unlock();sound.play('step');assert.ok(sources.length>before);assert.equal(created,1);
+const silent=createSoundEngine(()=>{throw Error('unavailable');});silent.unlock();silent.play('win');
+assert.match(html,/id="soundToggle"/);
+console.log('PASS: JavaScript syntax, 64 unique board squares, 10 jumps, exact finish and all 378 playable move combinations; all 10 jumps diagonal; six cube faces; player setup, turn order and piece spacing; six audio events, mute and cancellation.');

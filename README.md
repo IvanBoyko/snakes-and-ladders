@@ -1,6 +1,6 @@
-# Snakes & Ladders v1.5
+# Snakes & Ladders v1.6
 
-A dependency-free, mobile-friendly browser board game for two to four local players or one player against the computer. Compact 64-square (8 × 8) board, five diagonally placed snakes and five diagonally placed ladders, a six-faced 3D bouncing and tumbling die (with reduced-motion support) and animated pieces, exact roll to win. No extra turn for six. All pieces start visibly on square 1. Player 1 takes the first turn, and the first roll is counted from square 1. A two-step setup selects player count, names and emoji avatars. Preferences are stored locally in the browser; no network, accounts or tracking required.
+A dependency-free, mobile-friendly browser board game for two to four local players or one player against the computer. Compact 64-square (8 × 8) board, five diagonally placed snakes and five diagonally placed ladders, a six-faced 3D bouncing and tumbling die (with reduced-motion support) and animated pieces, exact roll to win. No extra turn for six. All pieces start visibly on square 1. Player 1 takes the first turn, and the first roll is counted from square 1. A two-step setup selects player count, names and emoji avatars. Six original Web Audio sound effects accompany dice, steps, ladders, snakes, victory and new games. Sound can be muted using the header button and the preference is saved locally. Audio is unlocked by user interaction and is optional on unsupported devices. Preferences are stored locally in the browser; no network, accounts or tracking required.
 
 ## Run locally
 Open `dist/index.html` in a browser or run `python3 -m http.server 8000 --directory dist`.

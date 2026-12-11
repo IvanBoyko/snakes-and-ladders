@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f7ee"><title>Snakes & Ladders v1.5</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f7ee"><title>Snakes & Ladders v1.6</title><style>
 :root{color-scheme:light;--ink:#163c35;--muted:#60766c;--green:#246b50;--paper:#fffdf6}*{box-sizing:border-box}body{margin:0;background:#f0f3e8;color:var(--ink);font-family:ui-rounded,system-ui,-apple-system,sans-serif;min-height:100dvh}button,select{font:inherit;touch-action:manipulation}button:focus-visible,select:focus-visible{outline:3px solid #e7a633;outline-offset:3px}main{max-width:970px;margin:auto;padding:16px 14px 22px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}h1{font-size:clamp(23px,5vw,36px);line-height:1.04;margin:0;letter-spacing:-.05em}.version{font-size:.64em;letter-spacing:0;font-weight:750;color:var(--muted);white-space:nowrap}header small{display:block;color:var(--muted);font-size:12px;margin-bottom:5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.new{background:transparent;border:1px solid #9db4a4;border-radius:12px;padding:10px 12px;color:var(--ink);font-weight:750;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}.board-frame{padding:7px;border-radius:20px;background:#fffdf6;box-shadow:0 6px 24px #153c3520;border:1px solid #d5decc}.board{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);overflow:hidden;border-radius:13px;border:1px solid #b2c4ac}.cell{position:relative;min-width:0;border-right:1px solid #ffffff85;border-bottom:1px solid #ffffff85;background:#d9e8c1}.cell.alt{background:#f9edc9}.cell.goal{background:#f6cb65}.cell.start{background:#a9d8bd}.num{position:absolute;top:3%;left:7%;font-size:clamp(10px,2.7vw,18px);font-weight:750;color:#355449;z-index:2;line-height:1}.cell.goal .num{font-weight:950;color:#67450a}.art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.pieces{position:absolute;inset:0;pointer-events:none;z-index:3}.piece{position:absolute;width:5.8%;height:5.8%;border-radius:50%;border:2px solid white;box-shadow:0 2px 3px #153c3588;transform:translate(-50%,-50%);transition:left .15s,top .15s;background:#2475d5}.piece.p1{background:#e65a49}.piece::after{content:'';position:absolute;top:11%;left:17%;width:32%;height:25%;background:#ffffff80;border-radius:50%}.panel{display:grid;gap:10px}.card{background:var(--paper);border:1px solid #d5decc;border-radius:17px;padding:12px;box-shadow:0 2px 7px #153c3509}.mode{display:flex;gap:8px;align-items:center;justify-content:space-between}.mode label{font-size:12px;font-weight:800;color:var(--muted)}select{max-width:165px;border:1px solid #c5d3c3;background:white;color:var(--ink);border-radius:9px;padding:7px}.players{display:grid;gap:7px}.player{display:flex;align-items:center;gap:9px;border:2px solid transparent;padding:8px;border-radius:11px;background:#f1f3eb}.player.active{border-color:#37835d;background:#e6f4df}.dot{width:18px;height:18px;border-radius:50%;background:#2475d5;border:2px solid white;box-shadow:0 1px 3px #0003;flex:none}.red{background:#e65a49}.player b{font-size:14px}.pos{margin-left:auto;font-size:12px;font-weight:800;color:var(--muted)}.play{text-align:center}.dice{--die-size:58px;--die-depth:29px;--roll-duration:1080ms;position:relative;width:86px;height:82px;margin:2px auto 9px;display:grid;place-items:center;perspective:360px;isolation:isolate}
 .dice::before{content:'';position:absolute;bottom:2px;left:15%;width:70%;height:13px;border-radius:50%;background:#204736;filter:blur(5px);opacity:.23;transform:scaleX(.9)}
 .dice-lift{width:var(--die-size);height:var(--die-size);position:relative;transform-style:preserve-3d}
@@ -33,7 +33,10 @@ dialog::backdrop{background:#163c3580;backdrop-filter:blur(3px)}.setup-inner{pad
 #profiles{display:grid;gap:8px}.profile{border:1px solid #d5decc;border-radius:12px;padding:9px;display:grid;gap:7px;background:#fff}.profile-top{display:flex;align-items:center;gap:9px}.profile-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:25px;flex:none;background:var(--player-color)}.profile-field{min-width:0;flex:1;display:grid;gap:4px}.profile-field label{font-size:11px;color:var(--muted);font-weight:800}.profile-field input{width:100%;font:inherit;font-size:16px;color:var(--ink);border:1px solid #c5d3c3;border-radius:8px;padding:6px 8px;min-width:0}.avatar-options{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.avatar-choice{min-height:34px;padding:2px;border:1px solid transparent;border-radius:7px;background:#f0f3e8;font-size:19px;line-height:1}.avatar-choice[aria-pressed=true]{border-color:var(--player-color);box-shadow:inset 0 0 0 1px var(--player-color);background:white}.computer-preview{font-size:13px;margin-top:8px;padding:9px;border-radius:10px;background:#e6f4df}.setup-actions{display:flex;gap:8px;align-items:center}.setup-actions .new{flex:none}.setup-actions .roll{flex:1}.setup-inner input:focus-visible,.setup-inner button:focus-visible{outline:3px solid #e7a633;outline-offset:2px}
 @media(max-width:680px){.panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.player .avatar{width:24px;height:24px;font-size:16px}.player-info b{font-size:13px}.player{gap:4px;padding:5px}.pos{font-size:11px}.setup-inner{padding:14px;gap:10px}.avatar-choice{font-size:18px}}
 @media(max-width:350px){.avatar-options{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style></head><body><main><header><div><small>Classic board game</small><h1>🐍 Snakes &amp; Ladders <span class="version">v1.5</span></h1></div><button id="new" class="new">↻ New game</button></header><div class="layout"><section aria-label="Game board"><div class="board-frame"><div id="board" class="board"><svg id="art" class="art" viewBox="0 0 1000 1000" aria-hidden="true"></svg><div id="pieces" class="pieces" aria-hidden="true"></div></div></div><div class="legend"><span>🪜 Climb up</span><span>🐍 Slide down</span><span>🏆 Reach 64</span></div></section><aside class="panel"><div class="card mode"><span class="mode-label">GAME MODE</span><strong id="modeSummary">Choose players</strong></div><div class="card players" id="players" aria-label="Players"></div><div class="card play" id="play"><div class="dice" id="dice" role="img" aria-label="Die: 1"><div class="dice-lift" aria-hidden="true"><div class="dice-cube" id="diceCube"><div class="dice-face" data-face="1"><span class="dice-pip" style="grid-area:2/2"></span></div><div class="dice-face" data-face="2"><span class="dice-pip" style="grid-area:1/1"></span><span class="dice-pip" style="grid-area:3/3"></span></div><div class="dice-face" data-face="3"><span class="dice-pip" style="grid-area:1/1"></span><span class="dice-pip" style="grid-area:2/2"></span><span class="dice-pip" style="grid-area:3/3"></span></div><div class="dice-face" data-face="4"><span class="dice-pip" style="grid-area:1/1"></span><span class="dice-pip" style="grid-area:1/3"></span><span class="dice-pip" style="grid-area:3/1"></span><span class="dice-pip" style="grid-area:3/3"></span></div><div class="dice-face" data-face="5"><span class="dice-pip" style="grid-area:1/1"></span><span class="dice-pip" style="grid-area:1/3"></span><span class="dice-pip" style="grid-area:2/2"></span><span class="dice-pip" style="grid-area:3/1"></span><span class="dice-pip" style="grid-area:3/3"></span></div><div class="dice-face" data-face="6"><span class="dice-pip" style="grid-area:1/1"></span><span class="dice-pip" style="grid-area:1/3"></span><span class="dice-pip" style="grid-area:2/1"></span><span class="dice-pip" style="grid-area:2/3"></span><span class="dice-pip" style="grid-area:3/1"></span><span class="dice-pip" style="grid-area:3/3"></span></div></div></div></div><button class="roll" id="roll">Roll dice</button><p class="status" id="status" role="status" aria-live="polite"></p></div><div class="card rules"><p class="hint"><strong>How to play:</strong> All players start on square 1. Roll and move. Land on the bottom of a ladder to climb, or a snake's head to slide down. Roll the exact number to reach 64. Take turns, even after rolling a six.</p></div></aside></div></main><dialog id="setup" aria-labelledby="setupTitle"><div class="setup-inner"><div class="setup-kicker">🐍 SNAKES &amp; LADDERS · v1.5</div><h2 id="setupTitle">New game</h2><p id="setupHint" class="setup-hint">How many people are playing?</p><section id="countStep"><div class="count-grid" id="countOptions"></div></section><section id="profileStep" hidden><div id="profiles"></div><div class="computer-preview" id="computerPreview" hidden>🤖 Computer will join as your opponent.</div></section><div class="setup-actions"><button type="button" class="new" id="setupBack" hidden>← Back</button><button type="button" class="roll" id="setupNext">Continue →</button></div><p class="setup-privacy">Names and avatars are saved only in this browser.</p></div></dialog><div id="confetti" class="confetti" aria-hidden="true"></div><script>
+
+.header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.sound-toggle{width:40px;height:40px;display:grid;place-items:center;padding:0!important;font-size:20px!important}.sound-toggle[aria-pressed=false]{background:#e5e9dd;color:var(--muted)}
+@media(max-width:680px){header h1{font-size:clamp(15px,4.35vw,24px);white-space:normal}header .new{padding:8px 7px}.header-actions{gap:4px}.sound-toggle{width:34px;height:34px;font-size:17px!important}}
+</style></head><body><main><header><div><small>Classic board game</small><h1>🐍 Snakes &amp; Ladders <span class="version">v1.6</span></h1></div><div class="header-actions"><button type="button" class="new sound-toggle" id="soundToggle" aria-label="Mute sound" aria-pressed="true" title="Sound on">🔊</button><button id="new" class="new">↻ New game</button></div></header><div class="layout"><section aria-label="Game board"><div class="board-frame"><div id="board" class="board"><svg id="art" class="art" viewBox="0 0 1000 1000" aria-hidden="true"></svg><div id="pieces" class="pieces" aria-hidden="true"></div></div></div><div class="legend"><span>🪜 Climb up</span><span>🐍 Slide down</span><span>🏆 Reach 64</span></div></section><aside class="panel"><div class="card mode"><span class="mode-label">GAME MODE</span><strong id="modeSummary">Choose players</strong></div><div class="card players" id="players" aria-label="Players"></div><div class="card play" id="play"><div class="dice" id="dice" role="img" aria-label="Die: 1"><div class="dice-lift" aria-hidden="true"><div class="dice-cube" id="diceCube"><div class="dice-face" data-face="1"><span class="dice-pip" style="grid-area:2/2"></span></div><div class="dice-face" data-face="2"><span class="dice-pip" style="grid-area:1/1"></span><span class="dice-pip" style="grid-area:3/3"></span></div><div class="dice-face" data-face="3"><span class="dice-pip" style="grid-area:1/1"></span><span class="dice-pip" style="grid-area:2/2"></span><span class="dice-pip" style="grid-area:3/3"></span></div><div class="dice-face" data-face="4"><span class="dice-pip" style="grid-area:1/1"></span><span class="dice-pip" style="grid-area:1/3"></span><span class="dice-pip" style="grid-area:3/1"></span><span class="dice-pip" style="grid-area:3/3"></span></div><div class="dice-face" data-face="5"><span class="dice-pip" style="grid-area:1/1"></span><span class="dice-pip" style="grid-area:1/3"></span><span class="dice-pip" style="grid-area:2/2"></span><span class="dice-pip" style="grid-area:3/1"></span><span class="dice-pip" style="grid-area:3/3"></span></div><div class="dice-face" data-face="6"><span class="dice-pip" style="grid-area:1/1"></span><span class="dice-pip" style="grid-area:1/3"></span><span class="dice-pip" style="grid-area:2/1"></span><span class="dice-pip" style="grid-area:2/3"></span><span class="dice-pip" style="grid-area:3/1"></span><span class="dice-pip" style="grid-area:3/3"></span></div></div></div></div><button class="roll" id="roll">Roll dice</button><p class="status" id="status" role="status" aria-live="polite"></p></div><div class="card rules"><p class="hint"><strong>How to play:</strong> All players start on square 1. Roll and move. Land on the bottom of a ladder to climb, or a snake's head to slide down. Roll the exact number to reach 64. Take turns, even after rolling a six.</p></div></aside></div></main><dialog id="setup" aria-labelledby="setupTitle"><div class="setup-inner"><div class="setup-kicker">🐍 SNAKES &amp; LADDERS · v1.6</div><h2 id="setupTitle">New game</h2><p id="setupHint" class="setup-hint">How many people are playing?</p><section id="countStep"><div class="count-grid" id="countOptions"></div></section><section id="profileStep" hidden><div id="profiles"></div><div class="computer-preview" id="computerPreview" hidden>🤖 Computer will join as your opponent.</div></section><div class="setup-actions"><button type="button" class="new" id="setupBack" hidden>← Back</button><button type="button" class="roll" id="setupNext">Continue →</button></div><p class="setup-privacy">Names and avatars are saved only in this browser.</p></div></dialog><div id="confetti" class="confetti" aria-hidden="true"></div><script>
 'use strict';
 const START_SQUARE=1;
 const ladders={6:13,17:36,25:53,32:47,55:57};
@@ -64,6 +67,77 @@ function makePlayers(settings){
 }
 function pieceOffsets(count){return count===1?[[0,0]]:count===2?[[-31,5],[31,5]]:count===3?[[-29,-17],[29,-17],[0,37]]:[[-29,-17],[29,-17],[-29,37],[29,37]];}
 function nextTurn(index,count){return (index+1)%count;}
+// Original, procedural game audio. No audio files, network or dependencies.
+const SOUND_KEY='snakes-and-ladders.sound.v1';
+const SOUND_EVENTS=['roll','step','ladder','snake','win','start'];
+function createSoundEngine(makeContext,initialEnabled=true){
+  let enabled=initialEnabled,ctx=null,master=null,noise=null,pending=null,generation=0;
+  const active=new Set();
+  function unlock(){
+    if(!enabled)return;
+    try{
+      if(!ctx){
+        ctx=makeContext();if(!ctx)return;
+        master=ctx.createGain();master.gain.value=.42;master.connect(ctx.destination);
+        const size=Math.ceil(ctx.sampleRate*.16);noise=ctx.createBuffer(1,size,ctx.sampleRate);
+        const data=noise.getChannelData(0);let seed=173819;
+        for(let i=0;i<size;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;data[i]=(seed/4294967296)*2-1;}
+      }
+      if(ctx.state!=='running'&&!pending){
+        pending=Promise.resolve(ctx.resume()).catch(()=>{}).finally(()=>{pending=null;});
+      }
+    }catch{/* Audio is optional; the game always remains playable. */}
+  }
+  function stop(){
+    generation++;
+    for(const source of active){try{source.stop();}catch{}}
+    active.clear();
+  }
+  function setEnabled(value){enabled=Boolean(value);if(!enabled)stop();}
+  function track(source,t,end){
+    active.add(source);source.onended=()=>{active.delete(source);try{source.disconnect();}catch{}};
+    source.start(t);source.stop(end);
+  }
+  function tone(t,freq,dur,volume,type='sine',endFreq=freq){
+    const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;
+    o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(endFreq,t+dur);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(master);track(o,t,t+dur+.015);
+  }
+  function tap(t,volume,freq,dur=.065){
+    const o=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    o.buffer=noise;f.type='bandpass';f.frequency.value=freq;f.Q.value=.85;
+    g.gain.setValueAtTime(volume,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(f);f.connect(g);g.connect(master);track(o,t,t+dur);
+    tone(t,210,dur,.055*volume,'triangle',115);
+  }
+  function render(event,short){
+    const t=ctx.currentTime+.012;
+    switch(event){
+      case 'roll':{
+        const times=short?[0,.055]:[0,.085,.19,.32,.50,.65,.79,.91,1.015];
+        times.forEach((offset,i)=>tap(t+offset,.32-i*.021,1250+(i%3)*280,.056));
+        break;
+      }
+      case 'step':tap(t,.15,1550,.035);tone(t,490,.055,.028,'sine',390);break;
+      case 'ladder':[392,494,587,784].forEach((f,i)=>tone(t+i*.105,f,.19,.11,'triangle'));break;
+      case 'snake':tone(t,590,.42,.13,'triangle',145);tone(t+.12,300,.29,.045,'sine',95);break;
+      case 'start':[392,523.25,659.25].forEach((f,i)=>tone(t+i*.095,f,.22,.085,'triangle'));break;
+      case 'win':{
+        [392,392,523.25,659.25,783.99].forEach((f,i)=>{const a=t+[0,.14,.28,.46,.64][i];tone(a,f,i===4?.55:.19,.13,'triangle');tone(a,f*2,i===4?.55:.19,.028,'sine');});
+        [523.25,659.25,783.99,1046.5].forEach(f=>tone(t+.86,f,.72,.07,'triangle'));
+        break;
+      }
+    }
+  }
+  function play(event,short=false){
+    if(!enabled||!ctx||!SOUND_EVENTS.includes(event))return;
+    const token=generation;
+    const run=()=>{if(!enabled||token!==generation||ctx.state!=='running')return;try{render(event,short);}catch{/* optional audio */}};
+    if(ctx.state==='running')run();else if(pending)pending.then(run);
+  }
+  return {unlock,play,stop,setEnabled,get enabled(){return enabled;}};
+}
 const $=id=>document.getElementById(id),board=$('board'),art=$('art'),dice=$('dice'),cube=$('diceCube'),rollButton=$('roll'),setup=$('setup');
 for(let r=7;r>=0;r--)for(let c=0;c<8;c++){const n=r*8+(r%2?8-c:c+1),cell=document.createElement('div');cell.className='cell'+((r+c)%2?' alt':'')+(n===64?' goal':n===1?' start':'');cell.setAttribute('aria-label','Square '+n);const label=document.createElement('span');label.className='num';label.textContent=n===64?'64 ★':n;cell.append(label);board.insertBefore(cell,art);}
 function svg(tag,attrs){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);art.append(el);return el;}
@@ -71,6 +145,11 @@ function line(x1,y1,x2,y2,stroke,w){svg('line',{x1,y1,x2,y2,stroke,'stroke-width
 for(const [a,b] of Object.entries(ladders)){const p=coord(+a),q=coord(b),dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy),nx=-dy/len*13,ny=dx/len*13;for(const sign of [-1,1]){line(p.x+nx*sign,p.y+ny*sign,q.x+nx*sign,q.y+ny*sign,'#fff6dd',12);line(p.x+nx*sign,p.y+ny*sign,q.x+nx*sign,q.y+ny*sign,'#956130',7);}const count=Math.ceil(len/32);for(let i=0;i<=count;i++){const t=i/count,x=p.x+dx*t,y=p.y+dy*t;line(x-nx,y-ny,x+nx,y+ny,'#b67b40',7);}}
 const palette=['#3e7953','#a85863','#397b82','#b16c38','#735e9a','#437c55','#a95043'];let si=0;
 for(const [a,b] of Object.entries(snakes)){const p=coord(+a),q=coord(b),dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len,color=palette[si++];const amp=26;let d=`M ${p.x} ${p.y}`;for(let i=0;i<4;i++){const t0=i/4,t1=(i+1)/4,sign=i%2?-1:1;d+=` C ${p.x+dx*(t0+.07)+nx*amp*sign} ${p.y+dy*(t0+.07)+ny*amp*sign}, ${p.x+dx*(t1-.07)+nx*amp*sign} ${p.y+dy*(t1-.07)+ny*amp*sign}, ${p.x+dx*t1} ${p.y+dy*t1}`;}svg('path',{d,fill:'none',stroke:'#fff8e7','stroke-width':25,'stroke-linecap':'round'});svg('path',{d,fill:'none',stroke:color,'stroke-width':17,'stroke-linecap':'round'});svg('path',{d,fill:'none',stroke:'#ffffff70','stroke-width':4,'stroke-dasharray':'3 17','stroke-linecap':'round'});svg('ellipse',{cx:p.x,cy:p.y,rx:23,ry:19,fill:color,stroke:'#fff8e7','stroke-width':3});for(const s of [-1,1]){svg('circle',{cx:p.x+s*9,cy:p.y-5,r:5,fill:'white'});svg('circle',{cx:p.x+s*9,cy:p.y-5,r:2.5,fill:'#20332a'});}svg('path',{d:`M ${p.x} ${p.y+13} v 13 m -5 5 l 5 -5 l 5 5`,fill:'none',stroke:'#b33b45','stroke-width':3,'stroke-linecap':'round'});}
+function readSoundPreference(){try{return localStorage.getItem(SOUND_KEY)!=='off';}catch{return true;}}
+const sound=createSoundEngine(()=>{const Audio=window.AudioContext||window.webkitAudioContext;return Audio?new Audio():null;},readSoundPreference());
+function updateSoundButton(){const b=$('soundToggle');b.textContent=sound.enabled?'🔊':'🔇';b.setAttribute('aria-pressed',String(sound.enabled));b.setAttribute('aria-label',sound.enabled?'Mute sound':'Enable sound');b.title=sound.enabled?'Sound on':'Sound off';}
+$('soundToggle').addEventListener('click',()=>{sound.setEnabled(!sound.enabled);try{localStorage.setItem(SOUND_KEY,sound.enabled?'on':'off');}catch{}updateSoundButton();if(sound.enabled){sound.unlock();sound.play('step');}});
+updateSoundButton();
 function loadSettings(){try{return normalizeSettings(JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'));}catch{return normalizeSettings(null);}}
 function saveSettings(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(settings));}catch{/* private mode or unavailable storage */}}
 let settings=loadSettings(),draft=normalizeSettings(settings),players=makePlayers(settings),positions=players.map(()=>START_SQUARE),turn=0,busy=false,winner=null,epoch=0,timer=null,setupOpen=false,step=1;
@@ -135,11 +214,11 @@ function showStep(value){
   if(step===1)renderCount();else renderProfiles();
 }
 function openSetup(){
-  epoch++;clearTimeout(timer);busy=false;dice.classList.remove('rolling');setDie(shownDie);
+  sound.stop();epoch++;clearTimeout(timer);busy=false;dice.classList.remove('rolling');setDie(shownDie);
   setupOpen=true;draft=normalizeSettings(settings);showStep(1);draw();setup.showModal();
 }
 function startGame(){
-  settings=normalizeSettings(draft);saveSettings();players=makePlayers(settings);setupOpen=false;setup.close();buildPlayers();reset();
+  sound.unlock();  settings=normalizeSettings(draft);saveSettings();players=makePlayers(settings);setupOpen=false;setup.close();buildPlayers();reset();sound.play('start');
 }
 $('setupNext').addEventListener('click',()=>{if(step===1)showStep(2);else startGame();});
 $('setupBack').addEventListener('click',()=>showStep(1));
@@ -147,6 +226,7 @@ setup.addEventListener('cancel',e=>e.preventDefault());
 function message(s){$('status').textContent=s;}function celebrate(){const c=$('confetti');c.replaceChildren();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<35;i++){const el=document.createElement('i');el.style.left=Math.random()*100+'%';el.style.background=['#e65a49','#2475d5','#e7b848','#3c9964'][i%4];el.style.animationDelay=Math.random()*.4+'s';c.append(el);}setTimeout(()=>c.replaceChildren(),2400);}
 function setDie(value){shownDie=value;cube.style.transform=diceTransform(dicePose(value));dice.setAttribute('aria-label','Die: '+value);}
 async function animateDie(value,token){
+  sound.play('roll',reducedMotion.matches);
   if(reducedMotion.matches){setDie(value);await delay(100);return token===epoch;}
   dice.style.setProperty('--roll-from',diceTransform(dicePose(shownDie)));
   dice.style.setProperty('--roll-to',diceTransform(diceSpinTarget(value)));
@@ -160,7 +240,7 @@ async function animateDie(value,token){
   await delay(160);
   return token===epoch;
 }
-function reset(){epoch++;clearTimeout(timer);positions=players.map(()=>START_SQUARE);turn=0;busy=false;winner=null;dice.classList.remove('rolling');setDie(1);$('play').classList.remove('win');$('confetti').replaceChildren();message(name(0)+' starts! Roll the dice.');draw();}
-async function play(){if(setupOpen||busy||winner!==null)return;const token=epoch,player=turn;busy=true;draw();message(name(player)+' is rolling…');const value=1+Math.floor(Math.random()*6);if(!await animateDie(value,token))return;const result=outcome(positions[player],value);let event=name(player)+' rolled '+value+'.';if(result.type==='overshoot'){event+=' Need an exact roll to finish.';message(event);await delay(500);if(token!==epoch)return;}else{message(event);for(let n=positions[player]+1;n<=result.land;n++){positions[player]=n;draw();await delay(140);if(token!==epoch)return;}if(result.to!==result.land){event+=result.type==='ladder'?' 🪜 Climb to '+result.to+'!':' 🐍 Slide to '+result.to+'!';message(event);await delay(420);if(token!==epoch)return;positions[player]=result.to;draw();await delay(400);if(token!==epoch)return;}}if(positions[player]===64){winner=player;busy=false;message('🏆 '+name(player)+' wins!');$('play').classList.add('win');draw();celebrate();return;}turn=nextTurn(turn,players.length);busy=false;draw();message(event+' '+name(turn)+'’s turn.');if(players[turn].computer)timer=setTimeout(()=>{if(token===epoch)play();},950);}
-rollButton.addEventListener('click',()=>{if(players[turn].computer)return;play();});$('new').addEventListener('click',openSetup);buildPlayers();reset();openSetup();
+function reset(){sound.stop();epoch++;clearTimeout(timer);positions=players.map(()=>START_SQUARE);turn=0;busy=false;winner=null;dice.classList.remove('rolling');setDie(1);$('play').classList.remove('win');$('confetti').replaceChildren();message(name(0)+' starts! Roll the dice.');draw();}
+async function play(){if(setupOpen||busy||winner!==null)return;const token=epoch,player=turn;busy=true;draw();message(name(player)+' is rolling…');const value=1+Math.floor(Math.random()*6);if(!await animateDie(value,token))return;const result=outcome(positions[player],value);let event=name(player)+' rolled '+value+'.';if(result.type==='overshoot'){event+=' Need an exact roll to finish.';message(event);await delay(500);if(token!==epoch)return;}else{message(event);for(let n=positions[player]+1;n<=result.land;n++){positions[player]=n;draw();sound.play('step');await delay(140);if(token!==epoch)return;}if(result.to!==result.land){event+=result.type==='ladder'?' 🪜 Climb to '+result.to+'!':' 🐍 Slide to '+result.to+'!';message(event);sound.play(result.type);await delay(420);if(token!==epoch)return;positions[player]=result.to;draw();await delay(400);if(token!==epoch)return;}}if(positions[player]===64){winner=player;busy=false;message('🏆 '+name(player)+' wins!');$('play').classList.add('win');draw();sound.play('win');celebrate();return;}turn=nextTurn(turn,players.length);busy=false;draw();message(event+' '+name(turn)+'’s turn.');if(players[turn].computer)timer=setTimeout(()=>{if(token===epoch)play();},950);}
+rollButton.addEventListener('click',()=>{if(players[turn].computer)return;sound.unlock();play();});$('new').addEventListener('click',openSetup);buildPlayers();reset();openSetup();
 </script></body></html>
